@@ -1,0 +1,384 @@
+/* 갤러리 네비게이션 */
+.gallery-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-back {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #4ade80;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.btn-back:hover {
+    background: rgba(74, 222, 128, 0.2);
+    transform: translateX(-5px);
+}
+
+.gallery-title {
+    font-size: 2rem;
+    background: linear-gradient(135deg, #f472b6, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-filter {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #999;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-filter.active {
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+    border-color: transparent;
+    color: white;
+}
+
+.btn-filter:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* 갤러리 섹션 */
+.gallery-section {
+    min-height: 70vh;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #fbbf24;
+}
+
+/* 사진 갤러리 */
+.photo-gallery {
+    margin-bottom: 50px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.photo-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.photo-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(244, 114, 182, 0.3);
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.photo-item:hover img {
+    transform: scale(1.1);
+}
+
+.photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    padding: 15px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.photo-item:hover .photo-overlay {
+    transform: translateY(0);
+}
+
+.photo-uploader {
+    font-size: 0.9rem;
+    color: #4ade80;
+    margin-bottom: 5px;
+}
+
+.photo-caption {
+    font-size: 0.85rem;
+    color: #e5e5e5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 메시지 보드 */
+.message-board {
+    margin-bottom: 50px;
+}
+
+.message-list {
+    display: grid;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.message-item {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 3px solid;
+    position: relative;
+    animation: slideInLeft 0.5s ease;
+    transition: transform 0.3s ease;
+}
+
+.message-item:hover {
+    transform: translateX(10px);
+}
+
+.message-item:nth-child(odd) {
+    border-left-color: #f472b6;
+}
+
+.message-item:nth-child(even) {
+    border-left-color: #4ade80;
+}
+
+.message-item:nth-child(3n) {
+    border-left-color: #a855f7;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.message-author {
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.message-date {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.message-text {
+    color: #e5e5e5;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* 사진 상세보기 모달 */
+.photo-modal .modal-photo-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    margin: 2% auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.photo-modal img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 15px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+}
+
+.photo-info {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    border-radius: 15px;
+    margin-top: 20px;
+    text-align: center;
+    max-width: 600px;
+}
+
+.photo-info h3 {
+    color: #4ade80;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.photo-info p {
+    color: #e5e5e5;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.photo-info span {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* 플로팅 버튼 */
+.floating-buttons {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+.fab {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.fab-photo {
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+}
+
+.fab-message {
+    background: linear-gradient(135deg, #4ade80, #10b981);
+}
+
+.fab:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.fab:active {
+    transform: scale(0.95);
+}
+
+/* 필터 애니메이션 */
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .gallery-nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .nav-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    
+    .floating-buttons {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .fab {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .photo-modal .modal-photo-content {
+        margin: 10% auto;
+    }
+    
+    .photo-info {
+        padding: 15px;
+        margin: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+    }
+    
+    .message-item {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eunsun's Birthday Gallery 🎨 - 로컬 테스트</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="gallery-styles.css">
+    <style>
+        .test-notice {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            font-weight: 500;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        .container {
+            padding-top: 70px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-notice">
+        🧪 로컬 테스트 모드 - 갤러리
+    </div>
+    
+    <div class="container">
+        <!-- 네비게이션 -->
+        <nav class="gallery-nav">
+            <button class="btn-back" onclick="location.href='local-test.html'">
+                ← 메인으로
+            </button>
+            <h1 class="gallery-title">Birthday Gallery</h1>
+            <div class="nav-actions">
+                <span style="color: #4ade80; font-size: 1rem;">📸 추억 갤러리</span>
+            </div>
+        </nav>
+
+        <!-- 갤러리 섹션 -->
+        <section class="gallery-section">
+            <!-- 사진 갤러리 -->
+            <div id="photoGallery" class="photo-gallery">
+                <h2 class="section-title">📸 추억의 사진들</h2>
+                <div id="photoGrid" class="photo-grid">
+                    <!-- 동적으로 로드될 사진들 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 플로팅 버튼 -->
+        <div class="floating-buttons">
+            <button class="fab fab-photo" onclick="openUploadModal()">
+                📸
+            </button>
+        </div>
+    </div>
+
+    <!-- 사진 상세보기 모달 -->
+    <div id="photoViewModal" class="modal photo-modal">
+        <span class="close" onclick="closePhotoModal()">&times;</span>
+        <div class="modal-photo-content">
+            <img id="modalPhoto" src="" alt="">
+            <div class="photo-info">
+                <h3 id="photoUploader"></h3>
+                <p id="photoMessage"></p>
+                <span id="photoDate"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 사진 업로드 모달 -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUploadModal()">&times;</span>
+            <h2>사진 올리기 📸</h2>
+            
+            <div class="photo-guide">
+                <h4>💡 이런 사진을 올려주세요!</h4>
+                <ul>
+                    <li>🤝 <strong>은선이와 함께 찍은 사진</strong></li>
+                    <li>😄 재밌고 웃긴 순간들</li>
+                    <li>🎉 특별한 추억이 담긴 사진</li>
+                    <li>📅 언제 어디서 찍었는지 기억나는 사진</li>
+                </ul>
+                <p class="guide-note">더 재밌고 의미있는 사진일수록 은선이가 더 기뻐할 거예요! 💕</p>
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <p>클릭하거나 사진을 드래그해주세요</p>
+                <input type="file" id="photoInput" accept="image/*" multiple hidden>
+            </div>
+            
+            <div id="photoPreview" class="photo-preview"></div>
+            
+            <div class="form-group">
+                <label for="uploaderName">이름</label>
+                <input type="text" id="uploaderName" placeholder="이름을 입력해주세요">
+            </div>
+            
+            <div class="form-group">
+                <label for="photoDescription">이 사진에 대한 설명</label>
+                <textarea id="photoDescription" placeholder="언제, 어디서, 무엇을 하고 있을 때 찍은 사진인지 알려주세요! (예: 2023년 여름 부산여행에서 바다가재잡기 체험 중...)"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="photoMessage">은선이에게 전하고 싶은 말</label>
+                <textarea id="photoMessage" placeholder="이 사진을 보며 은선이에게 하고 싶은 말을 써주세요"></textarea>
+            </div>
+            
+            <button class="btn btn-primary" onclick="uploadPhotos()">업로드하기</button>
+        </div>
+    </div>
+
+
+    <!-- 로딩 스피너 -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- 로컬 갤러리 스크립트 -->
+    <script src="local-gallery-script.js"></script>
+</body>
+</html>
